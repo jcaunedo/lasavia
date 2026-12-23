@@ -226,6 +226,15 @@ A project whose work or requirements also live in Jira, Azure DevOps or another 
 
 The rules are in [CONVENTIONS.md](CONVENTIONS.md) → "IDs".
 
+## Domain (lasavia.com)
+
+The domain was bought at HugeDomains, is registered at NameBright (which also holds its DNS records), and is hosted on Netlify.
+
+- [HugeDomains](https://www.hugedomains.com/index.cfm): where the domain was bought
+- [NameBright domain manager](https://my.namebright.com/domain-manager/simple): the domain's registrar account
+- [NameBright DNS records](https://my.namebright.com/domain-manager/LaSavia.com/dns/dns-records): the records that point the domain to Netlify
+- [Netlify domain management](https://app.netlify.com/projects/lasavia/domain-management): the site's custom domain and HTTPS certificate
+
 ## Commands
 
 | Command                   | Description                                            |
