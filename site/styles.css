@@ -1,0 +1,14 @@
+@import "tailwindcss" source(none);
+@import "../src/styles/theme.css";
+
+/* Only scan what the site renders, so the CSS carries just those classes. */
+@source "./";
+@source "../src/layouts/lasavia/splash";
+
+@layer base {
+	/* The brand yellow behind the page too, so overscroll on phones isn't white. */
+	html,
+	body {
+		@apply bg-brand;
+	}
+}

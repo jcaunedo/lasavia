@@ -13,7 +13,7 @@ Everything specific to this project is in this section, "Stack", "Figma", DESIGN
 | Project      | La Savia                                                     |
 | Package      | `@jcaunedo/lasavia-ucl`                                      |
 | Registry     | GitHub Packages under `jcaunedo` (`https://npm.pkg.github.com`) |
-| Apps         | ⚠️ Not defined. Set at the first layout (`ucl-generate-layout` asks); used for `src/layouts/<app>/` |
+| Apps         | `lasavia`: La Savia's web app. Each app has its folder in `src/layouts/<app>/` |
 | Brand        | DESIGN.md → "Brand names", "Brand voice"                     |
 
 ## How the rules work
@@ -38,7 +38,9 @@ Everything specific to this project is in this section, "Stack", "Figma", DESIGN
 | `npm run dev`             | Watch mode build                             |
 | `npm run storybook`       | Launch Storybook on port 6170                |
 | `npm run build-storybook` | Build static Storybook site                  |
-| `npm run lint`            | Type-check with `tsc --noEmit`               |
+| `npm run lint`            | Type-check the library and `site/` with `tsc` |
+| `npm run dev:site`        | Run the lasavia.com site locally (Vite)      |
+| `npm run build:site`      | Build the lasavia.com site to `site/dist/`   |
 
 `.npmrc` sets `include=dev`, so installs keep dev dependencies even when `NODE_ENV=production` is set in the environment.
 
@@ -227,6 +229,7 @@ The motion rules live in [MOTION.md](MOTION.md): principles, personality, the na
 | `tsup.config.ts`          | Library build configuration                                   |
 | `.storybook/`             | Storybook setup, Tailwind plugin, `@/` alias, sidebar order   |
 | `netlify.toml`            | Netlify hosting for the static Storybook site                 |
+| `site/`                   | The lasavia.com website (see "Website"), with its own `netlify.toml` |
 | `ARCHITECTURE.md`         | How each app's layouts are wired, one section per app: which file does what, how the pieces connect and which files are sample data to replace |
 | `SIZE-SCALE.md`           | The control height scale, and which sizes each control supports |
 | `CONVENTIONS.md`          | Branches, commits, IDs, versioning, tags and PRD writing rules |
@@ -242,6 +245,15 @@ The motion rules live in [MOTION.md](MOTION.md): principles, personality, the na
   - **Minor:** new components, optional props, variants or tokens.
   - **Major:** removing or renaming a component, prop or token, or changing a default.
   - Below 1.0.0, a minor bump is treated as breaking by package managers.
+
+## Website
+
+`site/` builds lasavia.com, La Savia's public site, from the layouts in this repo. It's the one place this repo ships product instead of a library: it renders `src/layouts/lasavia/splash/` as the home page.
+
+- **Build:** Vite with `site/vite.config.ts` (the same React, Tailwind and `@/` alias as Storybook). `npm run build:site` writes `site/dist/`, which is gitignored. `site/styles.css` imports `theme.css` and scans only what the site renders.
+- **Hosting:** a second Netlify site from this repo, separate from the Storybook one. In its build settings the Base directory stays empty (the repo root) and the Package directory is `site`, so Netlify reads `site/netlify.toml` and builds from the root. The root `netlify.toml` stays Storybook's.
+- **Not part of the package:** nothing in `site/` is exported or published, and `src/` never imports from it.
+- **When the real app starts** (routing, data, more than a splash), move the site to its own repo that installs the package, as CLAUDE.md → "Architecture" describes for apps.
 
 ## Consumer Integration
 

@@ -12,7 +12,7 @@ What's elsewhere:
 | Animation rules and values | MOTION.md, `src/lib/motion/` |
 | Component conventions (variants, stories, docs pages) | CLAUDE.md "Creating a Custom Component" |
 
-ℹ️ The apps are listed in CLAUDE.md "Project". Each gets a folder in `src/layouts/<app>/`, and layouts used by more than one app live in `src/layouts/shared/`. Layouts aren't exported from `src/index.ts`. No layouts exist yet: the first layout for an app adds its section here.
+ℹ️ The apps are listed in CLAUDE.md "Project". Each gets a folder in `src/layouts/<app>/`, and layouts used by more than one app live in `src/layouts/shared/`. Layouts aren't exported from `src/index.ts`.
 
 ## Writing an app's section
 
@@ -26,3 +26,21 @@ Name the section after the app. Paths in it are relative to `src/layouts/<app>/`
 | Layout-only parts | Parts built in the layout because the design system doesn't have them yet. When it does, they move to `src/components/` and are exported |
 
 Layouts shared by more than one app get a `## Shared` section first, with paths relative to `src/layouts/shared/`.
+
+## La Savia (`lasavia`)
+
+La Savia's web app. Paths are relative to `src/layouts/lasavia/`.
+
+**Shell:** none yet. Each screen is a standalone page.
+
+**Pages:**
+
+- `splash/splash.tsx`: the splash page, with the wordmark centered on the brand yellow (`bg-brand`). It's static and takes no props. The app decides when to show it and what comes next. Story: `Layouts/La Savia/Splash`.
+
+**Assets:** `splash/images/wordmark.svg` is the wordmark, outlined from Bodoni Moda. It's a fixed asset, not sample data (DESIGN.md → "La Savia wordmark").
+
+**Sample data:** none.
+
+**Layout-only parts:** none.
+
+**Live site:** `splash` is also lasavia.com's home page, rendered by `site/main.tsx` (CLAUDE.md → "Website"). A change to the splash layout changes the live site on the next deploy.

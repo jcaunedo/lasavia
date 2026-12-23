@@ -1,0 +1,15 @@
+# Netlify hosts lasavia.com from this folder. In the Netlify site's build
+# settings: Base directory empty (repo root), Package directory "site".
+# Netlify installs and builds from the repo root, so paths are from there.
+[build]
+	command = "npm run build:site"
+	publish = "site/dist"
+
+[build.environment]
+	NODE_VERSION = "22"
+
+# Vite's bundled assets have hashed filenames, so they can be cached forever.
+[[headers]]
+	for = "/assets/*"
+	[headers.values]
+		Cache-Control = "public, max-age=31536000, immutable"

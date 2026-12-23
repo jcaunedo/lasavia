@@ -23,7 +23,7 @@ Each entry says what the rule is, why it exists, and how to apply it. Don't rest
 
 ## Brand names
 
-- **La Savia:** two words, both capitalized. In identifiers that aren't user-facing (the npm package `@jcaunedo/lasavia-ucl`, the repo, CSS/JS names) it's `lasavia`, lowercase and joined.
+- **La Savia:** two words, both capitalized. In identifiers that aren't user-facing (the npm package `@jcaunedo/lasavia-ucl`, the repo, CSS/JS names) it's `lasavia`, lowercase and joined. The wordmark is drawn in capitals ("LA SAVIA"), but that's only how the logo looks: text never writes the name in capitals, and the wordmark's `alt` is "La Savia".
 
 ⚠️ **Decision needed:** any other product or brand names, how each is written (capitalization, spacing), the forms that are never correct, and which names must never be used interchangeably.
 
@@ -43,6 +43,18 @@ The `la-savia-copywriter` skill reads this section. The voice below is the base 
   - No exclamation marks, no "please", no "oops".
 - **Audiences:** ⚠️ **Decision needed:** who reads the UI (e.g. builders creating apps, team admins, internal operators), and the tone for each.
 - **Terminology:** ⚠️ **Decision needed:** the words the product uses for its core objects and states (e.g. "project", "workspace", "draft"), and words to avoid.
+
+---
+
+## La Savia wordmark is an SVG outlined from Bodoni Moda (`src/layouts/lasavia/splash/images/wordmark.svg`)
+
+**Rule:** the wordmark ships as an SVG of glyph outlines, not as live text, and is used as an `<img alt='La Savia'>` at its own size (660.97 × 176.9, shrinking with `max-w-full h-auto`). Don't replace it with text, a font import or a redrawn logo, and don't set a rounded `width`/`height` on it.
+
+**Why:** in Figma it's live text, and UCL doesn't load Bodoni Moda (adding the font would make every app that uses UCL load it). An SVG matches Figma with no font dependency. A Figma sync that reads "text, Bodoni Moda 116" would turn it back into text in a font that isn't loaded.
+
+**How it was made, to regenerate it if the wordmark changes:** Bodoni Moda 2.005 from Google Fonts (`ofl/bodonimoda/BodoniModa[opsz,wght].ttf`), at weight 400 and optical size 96 (Figma's "Auto" optical size at 116px is 96, the axis maximum). It's set at 116px, shaped with kerning by HarfBuzz, with Figma's letter-spacing: 20% after every letter, 40% after the first "A" (that's the gap between "LA" and "SAVIA"), and none after the last. The viewBox is Figma's text box: the advance widths plus spacing (660.97, Figma 661) by the line height ((2250 + 800) / 2000 × 116 = 176.9, Figma 177), with the baseline at 130.5. Fill `#000`, the `brand-foreground` value. Known-good check: on a 1728 × 1117 viewport the image box renders at x 533.5, y 470.1, within half a pixel of Figma's text box (534, 470.5).
+
+**How to apply:** if the design changes the wordmark (letters, spacing, color), regenerate the SVG with these parameters. A color change that has to follow the theme needs the SVG inlined with `fill='currentColor'`, which is a change to agree first.
 
 ---
 

@@ -235,6 +235,8 @@ The rules are in [CONVENTIONS.md](CONVENTIONS.md) → "IDs".
 | `npm run dev`             | Build in watch mode                                    |
 | `npm run lint`            | Type-check with TypeScript                             |
 | `npm run build-storybook` | Build the static Storybook site                        |
+| `npm run dev:site`        | Run the lasavia.com site locally                       |
+| `npm run build:site`      | Build the lasavia.com site to `site/dist/`             |
 | `npm run release:patch`   | Bump the version, tag and build (also `minor`/`major`) |
 
 ## Project structure
