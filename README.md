@@ -15,12 +15,12 @@ Storybook opens at http://localhost:6170.
 
 The component library lives in its own repo, separate from the apps that use it. It holds the shared UI components plus one CSS file with the design tokens (colors, type, spacing).
 
-| Piece             | What it does                                                                                       | In this repo                                    | Common alternatives                                   |
-| ----------------- | -------------------------------------------------------------------------------------------------- | ----------------------------------------------- | ----------------------------------------------------- |
-| Bundler           | Compiles the library into a package with three parts: the compiled JS, type definitions and the stylesheet | tsup → `dist/index.js`, `dist/index.d.ts`, `dist/styles.css` | Vite, Rollup                                          |
-| Component workbench | Builds and reviews components in isolation. Each component has stories for its states, so design and engineering review the same thing before any app touches it | Storybook 10, hosted on Netlify                 | Ladle                                                 |
-| Package registry  | Stores the built package. Each app installs it like any other dependency                           | GitHub Packages                                 | Private npm org, Artifactory, self-hosted Verdaccio   |
-| CI pipeline       | Publishes a new package when the version changes                                                   | GitHub Actions (`.github/workflows/publish.yml`) | GitLab CI, CircleCI                                   |
+| Piece               | What it does                                                                                                                                                     | In this repo                                                 | Common alternatives                                 |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ | --------------------------------------------------- |
+| Bundler             | Compiles the library into a package with three parts: the compiled JS, type definitions and the stylesheet                                                       | tsup → `dist/index.js`, `dist/index.d.ts`, `dist/styles.css` | Vite, Rollup                                        |
+| Component workbench | Builds and reviews components in isolation. Each component has stories for its states, so design and engineering review the same thing before any app touches it | Storybook 10, hosted on Netlify                              | Ladle                                               |
+| Package registry    | Stores the built package. Each app installs it like any other dependency                                                                                         | GitHub Packages                                              | Private npm org, Artifactory, self-hosted Verdaccio |
+| CI pipeline         | Publishes a new package when the version changes                                                                                                                 | GitHub Actions (`.github/workflows/publish.yml`)             | GitLab CI, CircleCI                                 |
 
 An app only needs a small registry config pointing the package scope at the registry, plus a read-only access token (see [Using UCL in an App](#using-ucl-in-an-app)).
 
@@ -111,13 +111,13 @@ The workflow also never publishes while `package.json` has `"private": true` (th
 
 These scripts in `package.json` make a release one command:
 
-| Script                                                  | What it does                                                                 |
-| ------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| `"preversion": "npm run lint"`                          | Runs the type check first and blocks the release if it fails                 |
-| `"postversion": "npm run build"`                        | Rebuilds the package after the bump                                          |
-| `"release:patch": "npm version patch"`                  | Bumps the version, creates the commit and tags the release (e.g. `v1.4.3`)   |
-| `"release:minor": "npm version minor"`                  | Same, for a minor bump                                                       |
-| `"release:major": "npm version major"`                  | Same, for a major bump                                                       |
+| Script                                 | What it does                                                               |
+| -------------------------------------- | -------------------------------------------------------------------------- |
+| `"preversion": "npm run lint"`         | Runs the type check first and blocks the release if it fails               |
+| `"postversion": "npm run build"`       | Rebuilds the package after the bump                                        |
+| `"release:patch": "npm version patch"` | Bumps the version, creates the commit and tags the release (e.g. `v1.4.3`) |
+| `"release:minor": "npm version minor"` | Same, for a minor bump                                                     |
+| `"release:major": "npm version major"` | Same, for a major bump                                                     |
 
 The release flow:
 
@@ -284,3 +284,5 @@ netlify.toml                # Hosts the Storybook site on Netlify
 ```
 
 The rules for building components, tokens and releases are in [CLAUDE.md](CLAUDE.md) and [DESIGN.md](DESIGN.md), and the motion rules are in [MOTION.md](MOTION.md). How each app's layouts are wired (the shell, pages and flows, and which files are sample data to replace) is in [ARCHITECTURE.md](ARCHITECTURE.md). Control heights are in [SIZE-SCALE.md](SIZE-SCALE.md), and branch, commit and PRD writing rules in [CONVENTIONS.md](CONVENTIONS.md). The skills read CLAUDE.md and DESIGN.md before they start, plus MOTION.md when the work involves animation. Any coding agent (Claude Code, Codex, Cursor, Copilot…) starts from [AGENTS.md](AGENTS.md), which maps these files and routes each task to them; CLAUDE.md imports it, so Claude Code reads both.
+
+<!-- color: page 147 -->
