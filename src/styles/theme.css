@@ -101,7 +101,7 @@
 	/* La Savia's yellow: the full-bleed surface of a brand moment, such as the
 	   splash page, and the black of the wordmark and text on it. Not a control's
 	   fill (that's `primary`). Only the splash layout uses them; no component does. */
-	--brand: oklch(0.875 0.137 90.7);
+	--brand: oklch(0.905 0.166 102); /* #F6E34B */
 	--brand-foreground: oklch(0 0 0);
 }
 
@@ -125,7 +125,7 @@
 	--border: oklch(1 0 0 / 12%);
 	--input: oklch(1 0 0 / 16%);
 	--ring: oklch(0.72 0.14 155);
-	--brand: oklch(0.875 0.137 90.7);
+	--brand: oklch(0.905 0.166 102); /* #F6E34B */
 	--brand-foreground: oklch(0 0 0);
 }
 
