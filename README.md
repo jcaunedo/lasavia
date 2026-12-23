@@ -1,29 +1,15 @@
-# UCL template
+# La Savia UCL
 
-Starting point for a project's UCL (Unified Component Library): a React component library that lives in its own repo, ships design tokens as CSS, and is reviewed in Storybook before any app uses it.
+La Savia's UCL (Unified Component Library): a React component library that lives in its own repo, ships design tokens as CSS, and is reviewed in Storybook before any app uses it.
 
-## Start a new project
+## Getting started
 
-1. Copy this repo to a new one named for the project (e.g. `acme-ucl`), then give the new project its own copy of the Claude Code files. `.claude/` is gitignored and synced between machines by claude-sync (`~/.claude/README.md`), so it doesn't come with the copy:
+```bash
+npm install
+npm run storybook
+```
 
-   ```bash
-   git clone https://github.com/jcaunedo/master-ucl.git ~/development/acme-ucl
-   cd ~/development/acme-ucl && git remote set-url origin <the new repo's URL>
-   mkdir -p .claude/commands && cp -RH ~/development/master-ucl/.claude/skills .claude/
-   ln -s ~/.claude/commands/*.md .claude/commands/
-   mkdir -p ~/.claude/sync/projects/development/acme-ucl && ln -s ~/.claude/templates/ucl/AGENTS.md ~/.claude/sync/projects/development/acme-ucl/
-   claude-sync adopt ~/development/acme-ucl agents commands skills root:AGENTS.md
-   ```
-
-   `AGENTS.md` comes with the clone and is committed: it's the entry point for any coding agent, and every UCL repo shares the same copy. The `ln` line and `root:AGENTS.md` keep it equal to that shared copy: when it changes, `claude-sync link` updates the file here, and you review and commit it.
-
-   `cp -RH` copies the template's own skills as real files, not as a link to the template's folder: setup renames and edits skills in the new project (e.g. `project-copywriter`), which must not change the template's. Personal skills that the template links from `~/.claude/skills/` (e.g. `prd-to-slack`, `ucl-generate-prd`, `ucl-agent-readiness`) stay links, so the new repo shows them without a copy that could drift. Don't use `cp -RL`: it turns those links into copies. Commands work like the personal skills: `ln -s` links your personal commands in `~/.claude/commands/` (e.g. `/switch-mcp-figma`), so the repo shows them without a copy that could drift. `adopt` moves both into claude-sync, so the project has the same skills and commands on every machine.
-2. Open it in Claude Code and ask for anything. CLAUDE.md tells Claude to run `ucl-setup` first, or run `/ucl-setup` yourself.
-3. Setup asks for the **stack** first (base component library, icons, forms), then the project details (name, Figma file, brand, and whether work or requirements are also tracked in an outside system such as Jira). Only the name is required. Package (`@jcaunedo/ucl`), registry (GitHub Packages), repo URL and control sizes have preset defaults it shows for you to confirm. Apps are asked at the first layout. It updates `package.json`, the build config, the docs and CLAUDE.md/DESIGN.md to match.
-4. Review the changes and commit.
-5. Define the product with `/project-discovery`, which builds the project brief (`BRIEF.md`) in conversation. It doesn't depend on setup, so it can come first. See [Project discovery](#project-discovery-briefmd).
-
-The template defaults to shadcn/ui on Radix, `lucide-react` icons and react-hook-form + zod.
+Storybook opens at http://localhost:6170.
 
 ## How UCL works
 
@@ -42,21 +28,19 @@ An app only needs a small registry config pointing the package scope at the regi
 
 - React 19, TypeScript (strict)
 - Tailwind CSS 4, tokens in `src/styles/theme.css`
-- Base components: shadcn/ui on Radix (default)
+- Base components: shadcn/ui on Radix
 - Motion for React (`motion/react`)
 - Storybook 10 with MDX docs
 - tsup (ESM bundle + types + CSS)
 
 ## Using UCL in an App
 
-ℹ️ The snippets use the placeholder package `@your-org/ucl`. `ucl-setup` replaces it with the project's package and scope.
-
 ### 1. Point the app at GitHub Packages
 
-UCL is published to GitHub Packages, not the public npm registry. Add an `.npmrc` at the app's root so npm fetches the `@your-org` scope from there:
+UCL is published to GitHub Packages, not the public npm registry. Add an `.npmrc` at the app's root so npm fetches the `@jcaunedo` scope from there:
 
 ```ini
-@your-org:registry=https://npm.pkg.github.com
+@jcaunedo:registry=https://npm.pkg.github.com
 //npm.pkg.github.com/:_authToken=${NPM_TOKEN}
 ```
 
@@ -68,7 +52,7 @@ UCL is published to GitHub Packages, not the public npm registry. Add an `.npmrc
 ### 2. Install
 
 ```bash
-npm install @your-org/ucl
+npm install @jcaunedo/lasavia-ucl
 ```
 
 `react` and `react-dom` 19 are peer dependencies: the app provides them, so it doesn't get two copies of React. Form components also need `react-hook-form`, `zod` and `@hookform/resolvers`, which are optional peer dependencies.
@@ -79,8 +63,8 @@ In the app's global CSS:
 
 ```css
 @import "tailwindcss";
-@import "@your-org/ucl/styles";
-@source "../node_modules/@your-org/ucl/dist";
+@import "@jcaunedo/lasavia-ucl/styles";
+@source "../node_modules/@jcaunedo/lasavia-ucl/dist";
 ```
 
 `@source` makes Tailwind scan UCL's compiled JS for class names. **Without it, component styles go missing without any error.** Adjust the path so it's relative to the stylesheet.
@@ -92,7 +76,7 @@ UCL declares the font tokens (`--font-sans`, `--font-mono` in `theme.css`) but d
 ### 5. Use components
 
 ```tsx
-import { Button } from "@your-org/ucl";
+import { Button } from "@jcaunedo/lasavia-ucl";
 
 export function Example() {
 	return <Button>Continue</Button>;
@@ -113,7 +97,7 @@ Add the `dark` class to a parent element (usually `<html>`) to switch every toke
 
 Production only changes when an app picks up the new version and deploys. Publishing a UCL version never changes a live site by itself.
 
-**Try unpublished changes in an app:** link the library locally first, with `npm link`, [yalc](https://github.com/wclr/yalc), or a local file path dependency (`"@your-org/ucl": "file:../ucl"`).
+**Try unpublished changes in an app:** link the library locally first, with `npm link`, [yalc](https://github.com/wclr/yalc), or a local file path dependency (`"@jcaunedo/lasavia-ucl": "file:../ucl"`).
 
 ## Releasing
 
@@ -153,7 +137,7 @@ The release flow:
 
 ## Why it's set up this way
 
-- **Design tokens ship as a CSS file in the package** (`@your-org/ucl/styles`), so apps never copy colors by hand.
+- **Design tokens ship as a CSS file in the package** (`@jcaunedo/lasavia-ucl/styles`), so apps never copy colors by hand.
 - **Apps using Tailwind must scan UCL's built files** for class names (the `@source` line in [Import the styles](#3-import-the-styles)), or styles silently go missing.
 - **The bundle is marked as client-side code** in a post-build step, so apps with server-side rendering (e.g. Next.js Server Components) import it cleanly.
 - **Peer dependencies stay peers.** React (and the forms libraries) are peer dependencies, not bundled, so apps don't end up with two copies.
@@ -246,7 +230,7 @@ The rules are in [CONVENTIONS.md](CONVENTIONS.md) → "IDs".
 
 | Command                   | Description                                            |
 | ------------------------- | ------------------------------------------------------ |
-| `npm run storybook`       | Launch Storybook at http://localhost:6150              |
+| `npm run storybook`       | Launch Storybook at http://localhost:6170              |
 | `npm run build`           | Build the library to `dist/`                           |
 | `npm run dev`             | Build in watch mode                                    |
 | `npm run lint`            | Type-check with TypeScript                             |
@@ -259,7 +243,7 @@ The rules are in [CONVENTIONS.md](CONVENTIONS.md) → "IDs".
 .claude/                    # Gitignored; synced by claude-sync (links)
   skills/                   # ucl-setup, project-discovery, ucl-ds-sync,
                             # ucl-generate-component, ucl-generate-layout,
-                            # ucl-agent-readiness, project-copywriter, …
+                            # ucl-agent-readiness, la-savia-copywriter, …
 .github/workflows/
   publish.yml               # Publishes when the package.json version changes
 scripts/

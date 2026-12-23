@@ -10,7 +10,9 @@ Purpose: keep control heights aligned across components, with the base component
 
 Controls that sit in the same row (a form, a toolbar, a filter bar) share one set of heights, so a Button next to an Input lines up without either one being adjusted.
 
-⚠️ **Set at setup:** these are the template defaults: shadcn/ui's heights and names. `ucl-setup` confirms the heights against the project's Figma file and picks the names (keep shadcn's, or use the names the Figma file uses, e.g. `xs`–`lg` with `md` as the default). Until then, this file describes what the code ships today.
+Setup kept shadcn/ui's names and heights.
+
+⚠️ **Decision needed:** the heights aren't confirmed against Figma yet, because La Savia's design system file isn't set (CLAUDE.md → "Figma"). When it is, check its Button and Input heights against this scale and flag any height that isn't on it.
 
 ## Scale
 

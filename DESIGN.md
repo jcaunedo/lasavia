@@ -23,13 +23,15 @@ Each entry says what the rule is, why it exists, and how to apply it. Don't rest
 
 ## Brand names
 
-⚠️ **Decision needed:** set by `ucl-setup`. Define how each product or brand name is written (capitalization, spacing), the forms that are never correct, and which names must never be used interchangeably. Identifiers that aren't user-facing (the npm package, CSS/JS names) keep their lowercase forms.
+- **La Savia:** two words, both capitalized. In identifiers that aren't user-facing (the npm package `@jcaunedo/lasavia-ucl`, the repo, CSS/JS names) it's `lasavia`, lowercase and joined.
+
+⚠️ **Decision needed:** any other product or brand names, how each is written (capitalization, spacing), the forms that are never correct, and which names must never be used interchangeably.
 
 ---
 
 ## Brand voice
 
-The `project-copywriter` skill reads this section. The voice below is the base every project starts from. Adjust it per client, and fill in the audiences and terminology.
+The `la-savia-copywriter` skill reads this section. The voice below is the base every project starts from. Adjust it per client, and fill in the audiences and terminology.
 
 - **Voice:** clear, direct, calm, helpful.
 - **Never:** cute, salesy, vague, blaming.

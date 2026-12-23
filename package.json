@@ -1,9 +1,12 @@
 {
-	"name": "ucl",
-	"private": true,
+	"name": "@jcaunedo/lasavia-ucl",
 	"version": "0.1.0",
 	"type": "module",
-	"description": "React component library",
+	"description": "React component library for La Savia",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/jcaunedo/lasavia.git"
+	},
 	"main": "./dist/index.js",
 	"module": "./dist/index.js",
 	"types": "./dist/index.d.ts",
@@ -23,7 +26,7 @@
 	"scripts": {
 		"build": "tsup && cp src/styles/theme.css dist/styles.css && node scripts/add-use-client.mjs",
 		"dev": "tsup --watch",
-		"storybook": "storybook dev -p 6150",
+		"storybook": "storybook dev -p 6170",
 		"build-storybook": "storybook build",
 		"lint": "tsc --noEmit",
 		"clean": "rm -rf dist",
@@ -76,5 +79,8 @@
 		"zod": {
 			"optional": true
 		}
+	},
+	"publishConfig": {
+		"registry": "https://npm.pkg.github.com"
 	}
 }

@@ -78,7 +78,7 @@ In a PRD, the ID opens the item, in bold, in a list or in a table's first cell. 
 
 This is the only list of the project's prefixes.
 
-⚠️ **Set at setup:** whether the project also tracks work or requirements in an outside system (Jira, Azure DevOps, a requirements spec…). `ucl-setup` asks and, if it does, adds that system's prefixes to the reserved line below. With none, or no answer yet, the project's own IDs are enough, and a system can be added later ("IDs from other systems").
+**Outside system:** none. One can be added later ("IDs from other systems").
 
 **Reserved, never minted by a PRD:**
 
@@ -198,7 +198,7 @@ What a PRD writer needs to know about this project before starting. Keep it curr
 - **What the project is, its products, users and roles, and what to call them:** start from BRIEF.md → "Executive summary", "Users and stakeholders", "Product ecosystem", "Roles and permissions", and use its names; don't repeat them here. Once a PRD defines a product, user type or role more precisely, or differently, that PRD wins, and the brief isn't updated to match. When the brief hasn't started or doesn't cover what a PRD needs, say so and suggest `/project-discovery` (CLAUDE.md → "Project Discovery").
 - **PRD folder:** `prds/`, flat. No category folders and no glossary files yet.
 - **PRDs that own shared rules:** none yet. Roles and permissions get one once several screens follow them: it starts from the brief's role model and owns it from then on.
-- **Copywriting skill:** `project-copywriter`, loaded before writing any UI copy. It reads DESIGN.md → "Brand voice".
+- **Copywriting skill:** `la-savia-copywriter`, loaded before writing any UI copy. It reads DESIGN.md → "Brand voice".
 - **Building decisions:** nothing is built yet, so PRD work changes PRDs only. Once a layout exists under `src/layouts/<app>/`, a decision about it is built in the same change (CLAUDE.md → "Keeping PRDs Current"), tried in Storybook (`npm run storybook`) and checked with `npm run lint` and `npm run build`.
 - **Explorations:** claude.ai artifacts with their source in `explorations/`, indexed in [explorations/index.md](explorations/index.md). Never in `prds/`.
 - **Screen sizes:** the breakpoints are in `src/styles/theme.css`. Which devices each app supports: BRIEF.md → "Technical requirements and constraints".

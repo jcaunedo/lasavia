@@ -1,14 +1,8 @@
-# UCL (Unified Component Library)
+# La Savia UCL (Unified Component Library)
 
-Shared React component library for a project's frontend applications. Built with React 19, Tailwind CSS 4 and TypeScript, on the base component library chosen in "Stack" (shadcn/ui by default).
+Shared React component library for La Savia's frontend applications. Built with React 19, Tailwind CSS 4 and TypeScript, on shadcn/ui (Radix).
 
 @AGENTS.md
-
-## ⚠️ Setup required
-
-This repo is the **unconfigured UCL template**. Before doing any other task, run the `ucl-setup` skill (`/ucl-setup`). It asks for the stack first (base component library, icons, forms), then the project details (name, Figma file, brand, and any outside work or requirements system; package, registry, repo and control sizes have preset defaults it shows for confirmation), and updates dependencies, build config and docs to match, including SIZE-SCALE.md and CONVENTIONS.md. When setup finishes, it deletes this section.
-
-Project discovery (`/project-discovery`) is the one exception: it doesn't depend on setup, writes only BRIEF.md, and can run before or after it.
 
 ## Project
 
@@ -16,9 +10,9 @@ Everything specific to this project is in this section, "Stack", "Figma", DESIGN
 
 | Item         | Value                                                        |
 | ------------ | ------------------------------------------------------------ |
-| Project      | ⚠️ Not set (run `ucl-setup`)                                 |
-| Package      | `ucl` (placeholder, e.g. `@your-org/ucl`)                    |
-| Registry     | GitHub Packages (default)                                    |
+| Project      | La Savia                                                     |
+| Package      | `@jcaunedo/lasavia-ucl`                                      |
+| Registry     | GitHub Packages under `jcaunedo` (`https://npm.pkg.github.com`) |
 | Apps         | ⚠️ Not defined. Set at the first layout (`ucl-generate-layout` asks); used for `src/layouts/<app>/` |
 | Brand        | DESIGN.md → "Brand names", "Brand voice"                     |
 
@@ -33,7 +27,7 @@ Everything specific to this project is in this section, "Stack", "Figma", DESIGN
 - **[SIZE-SCALE.md](SIZE-SCALE.md)**: the one height scale every control shares. Covers each step's height and role, the default, and which sizes each control supports. Read it before building or resizing a button, input, select or any control with a `size` prop.
 - **[CONVENTIONS.md](CONVENTIONS.md)**: how work is branched, committed, versioned, tagged and traced, how a component's description and a token's comment are written ("Descriptions"), and how PRDs are written (status labels, creation header, ID prefixes).
 - **[explorations/index.md](explorations/index.md)**: the index of explorations, newest first: claude.ai artifacts, and Storybook explorations (story path instead of a URL). An exploration is published as a claude.ai artifact, and gets its row in the same change, with its open questions in Notes. [explorations/notes.md](explorations/notes.md) compares editing an artifact here with editing it in the browser.
-- **Skills** (`ucl-setup`, `project-discovery`, `ucl-ds-sync`, `ucl-generate-component`, `ucl-generate-layout`, `ucl-agent-readiness`, `project-copywriter`) **aren't in the repo.** `.claude/` is gitignored, so a clone has no skills until they're copied into its `.claude/skills/` (README → "Start a new project"). If a skill named here is missing, say so instead of guessing what it does. They're project-agnostic: they read CLAUDE.md and DESIGN.md before they start (plus MOTION.md when the work involves animation) and take every project value (package, Figma file, categories, apps, component APIs, voice) from them. **When a skill and these files disagree, these files win.**
+- **Skills** (`ucl-setup`, `project-discovery`, `ucl-ds-sync`, `ucl-generate-component`, `ucl-generate-layout`, `ucl-agent-readiness`, `la-savia-copywriter`) **aren't in the repo.** `.claude/` is gitignored, so a clone has no skills until they're copied into its `.claude/skills/` (master-ucl's README → "Start a new project"). If a skill named here is missing, say so instead of guessing what it does. They're project-agnostic: they read CLAUDE.md and DESIGN.md before they start (plus MOTION.md when the work involves animation) and take every project value (package, Figma file, categories, apps, component APIs, voice) from them. **When a skill and these files disagree, these files win.**
 - **Not defined here?** Ask, then record the answer in the right file so the next run doesn't have to ask again.
 
 ## Quick Reference
@@ -42,7 +36,7 @@ Everything specific to this project is in this section, "Stack", "Figma", DESIGN
 | ------------------------- | -------------------------------------------- |
 | `npm run build`           | Build library to `dist/` (ESM + types + CSS) |
 | `npm run dev`             | Watch mode build                             |
-| `npm run storybook`       | Launch Storybook on port 6150                |
+| `npm run storybook`       | Launch Storybook on port 6170                |
 | `npm run build-storybook` | Build static Storybook site                  |
 | `npm run lint`            | Type-check with `tsc --noEmit`               |
 
@@ -50,17 +44,17 @@ Everything specific to this project is in this section, "Stack", "Figma", DESIGN
 
 ## Stack
 
-The stack is set per project so UCL matches what the project's dev team ships. It's the first thing `ucl-setup` asks for. The values below are the template defaults. Change a row only after agreeing it with the dev team, then update every section below that depends on it.
+The stack is set per project so UCL matches what the project's dev team ships. It's the first thing `ucl-setup` asks for, and La Savia kept the template defaults. Change a row only after agreeing it with the dev team, then update every section below that depends on it.
 
 | Concern              | Choice                                                     | Status                     |
 | -------------------- | ---------------------------------------------------------- | -------------------------- |
 | Framework            | React 19 (`react`, `react-dom` as peer dependencies)       | Set                        |
-| Base components      | shadcn/ui on Radix (`@radix-ui/react-*`)                   | Default                    |
+| Base components      | shadcn/ui on Radix (`@radix-ui/react-*`)                   | Set                        |
 | Styling              | Tailwind CSS 4, tokens in `src/styles/theme.css` (oklch)   | Set                        |
 | Variants             | `class-variance-authority` (`cva`) + `cn()`                | Set                        |
-| Icons                | `lucide-react`                                             | Default                    |
+| Icons                | `lucide-react`                                             | Set                        |
 | Motion               | `motion` (`motion/react`)                                  | Set                        |
-| Forms                | `react-hook-form` + `zod`, optional peer dependencies      | Default                    |
+| Forms                | `react-hook-form` + `zod`, optional peer dependencies      | Set                        |
 | App rendering        | Bundle marked `"use client"` after build (works for client-only and Next.js apps) | Set |
 | Build                | tsup, ESM only                                             | Set                        |
 | Workbench            | Storybook 10 (`@storybook/react-vite`, `addon-docs`)       | Set                        |
@@ -72,8 +66,8 @@ The stack is set per project so UCL matches what the project's dev team ships. I
 
 | Item                    | Value                                     |
 | ----------------------- | ----------------------------------------- |
-| Design system file      | ⚠️ Not set. Add the name and `fileKey`    |
-| Modes                   | ⚠️ Not set. Light only, or light + dark?  |
+| Design system file      | ⚠️ Not set yet. Add the name and `fileKey` |
+| Modes                   | ⚠️ Not set yet. Light only, or light + dark? |
 
 Skills compare every Figma URL's `fileKey` against this table. Until it's set, they ask for the file before syncing tokens.
 
@@ -254,25 +248,25 @@ The motion rules live in [MOTION.md](MOTION.md): principles, personality, the na
 Apps need a `.npmrc` scoping the package to the registry, plus a read-only token:
 
 ```
-@your-org:registry=https://npm.pkg.github.com
+@jcaunedo:registry=https://npm.pkg.github.com
 //npm.pkg.github.com/:_authToken=${NPM_TOKEN}
 ```
 
 ```bash
-npm install @your-org/ucl
+npm install @jcaunedo/lasavia-ucl
 ```
 
 ```css
 /* In the consuming app's global CSS */
 @import "tailwindcss";
-@import "@your-org/ucl/styles";
-@source "../node_modules/@your-org/ucl/dist";
+@import "@jcaunedo/lasavia-ucl/styles";
+@source "../node_modules/@jcaunedo/lasavia-ucl/dist";
 ```
 
 `@source` makes Tailwind scan UCL's bundled JS for class names. Without it, component styles silently go missing.
 
 ```tsx
-import { Button } from "@your-org/ucl";
+import { Button } from "@jcaunedo/lasavia-ucl";
 ```
 
 ## Project Discovery
